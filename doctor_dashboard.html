@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard | DOCPAT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
+        .sidebar { min-height: 100vh; background: linear-gradient(180deg, #2563eb 0%, #3b82f6 100%); color: white; padding-top: 20px; }
+        .sidebar-brand { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; text-align: center; margin-bottom: 30px; }
+        .nav-link { color: rgba(255, 255, 255, 0.8); margin: 5px 15px; border-radius: 8px; transition: all 0.3s; }
+        .nav-link:hover, .nav-link.active { background-color: rgba(255, 255, 255, 0.2); color: white; transform: translateX(5px); }
+        .nav-icon { margin-right: 10px; }
+        .top-navbar { background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .table-container { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-md-2 sidebar d-none d-md-block">
+                <div class="sidebar-brand">DOCPAT</div>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-folder2-open nav-icon"></i> Patient Files</a></li>
+                </ul>
+            </div>
+            <div class="col-md-10">
+                <div class="top-navbar">
+                    <h4 class="mb-0 fw-bold text-dark">Physician Portal</h4>
+                    <a href="/" class="btn btn-outline-danger btn-sm"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+                </div>
+                <div class="p-4">
+                    <div class="table-container border-start border-4 border-success">
+                        <h5 class="fw-bold mb-3">Add / Update Patient File</h5>
+                        <form action="/manage_patient_submit" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <label class="form-label text-secondary small fw-semibold">Patient Name</label>
+                                    <input type="text" class="form-control" name="patient_name" required placeholder="e.g., Sarah Jenkins">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label text-secondary small fw-semibold">Primary Diagnosis</label>
+                                    <input type="text" class="form-control" name="diagnosis" required placeholder="e.g., Viral Fever">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-secondary small fw-semibold">Prescription & Notes</label>
+                                    <input type="text" class="form-control" name="notes" required placeholder="Medication details...">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-success mt-3 px-4 fw-semibold shadow-sm">
+                                <i class="bi bi-file-earmark-plus me-2"></i>Save Patient File
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="table-container mt-4">
+                        <h5 class="fw-bold mb-4">Accessible Patient Records Database</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>File ID</th>
+                                        <th>Patient Name</th>
+                                        <th>Diagnosis</th>
+                                        <th>Prescription / Notes</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for record in records %}
+                                    <tr>
+                                        <td class="text-muted">#{{ record.id }}</td>
+                                        <td class="fw-semibold">{{ record.patient_name }}</td>
+                                        <td><span class="badge bg-primary bg-opacity-10 text-primary">{{ record.diagnosis }}</span></td>
+                                        <td>{{ record.notes }}</td>
+                                        <td><span class="badge bg-success">Saved</span></td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted py-4">No patient records found.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

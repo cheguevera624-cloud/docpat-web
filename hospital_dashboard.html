@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Admin | DOCPAT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .sidebar { min-height: 100vh; background: #4c1d95; color: white; padding: 20px; }
+        .card { border-radius: 15px; border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar">
+                <h3 class="fw-bold">DOCPAT</h3>
+                <p class="small opacity-50">Facility Dashboard</p>
+                <hr>
+                <a href="/" class="btn btn-sm btn-outline-light w-100 mt-5">Sign Out</a>
+            </div>
+            <div class="col-md-10 p-4">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card p-3">
+                            <h5 class="fw-bold text-primary">Patient Access Requests</h5>
+                            <table class="table small mt-2">
+                                <thead><tr><th>Name</th><th>Email</th><th>Action</th></tr></thead>
+                                <tbody>
+                                    {% for req in pending %}
+                                    <tr>
+                                        <td>{{ req.patient_name }}</td>
+                                        <td>{{ req.patient_email }}</td>
+                                        <td><a href="/accept_patient/{{ req.id }}" class="btn btn-sm btn-success">Accept</a></td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card p-3">
+                            <h5 class="fw-bold text-info">Appointment Queue</h5>
+                            <table class="table small mt-2">
+                                <thead><tr><th>Patient</th><th>Date</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    {% for appt in appointments %}
+                                    <tr>
+                                        <td>{{ appt.patient_name }}</td>
+                                        <td>{{ appt.date }}</td>
+                                        <td>
+                                            {% if appt.status == 'Pending' %}
+                                            <a href="/approve_appointment/{{ appt.id }}" class="btn btn-sm btn-info text-white">Approve</a>
+                                            {% else %}<span class="text-success">{{ appt.status }}</span>{% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="card p-4 border-start border-4 border-warning">
+                            <h5 class="fw-bold mb-3">Upload Patient Scan Result</h5>
+                            <form action="/add_report" method="POST" class="row g-2">
+                                <div class="col-md-3"><input type="text" name="patient_name" class="form-control" placeholder="Patient Name" required></div>
+                                <div class="col-md-3"><input type="text" name="hospital_name" class="form-control" placeholder="Your Facility Name" required></div>
+                                <div class="col-md-3"><input type="text" name="scan_type" class="form-control" placeholder="Type (e.g. MRI)" required></div>
+                                <div class="col-md-3"><input type="text" name="details" class="form-control" placeholder="Key Results" required></div>
+                                <button class="btn btn-warning w-100 mt-2 fw-bold">Publish Report to Patient Dashboard</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

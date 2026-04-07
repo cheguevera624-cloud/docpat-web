@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superadmin Dashboard | DOCPAT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
+        .sidebar { min-height: 100vh; background: linear-gradient(180deg, #0d6efd 0%, #0a58ca 100%); color: white; padding-top: 20px; }
+        .sidebar-brand { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; text-align: center; margin-bottom: 30px; }
+        .nav-link { color: rgba(255, 255, 255, 0.8); margin: 5px 15px; border-radius: 8px; transition: all 0.3s; }
+        .nav-link:hover, .nav-link.active { background-color: rgba(255, 255, 255, 0.1); color: white; transform: translateX(5px); }
+        .nav-icon { margin-right: 10px; }
+        .top-navbar { background-color: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .stat-card { background: white; border-radius: 15px; padding: 20px; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.02); display: flex; align-items: center; transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-icon { font-size: 2.5rem; margin-right: 20px; color: #0d6efd; background: #e0f2fe; padding: 15px; border-radius: 12px; }
+        .table-container { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-md-2 sidebar d-none d-md-block">
+                <div class="sidebar-brand">DOCPAT</div>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-grid-1x2-fill nav-icon"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-hospital nav-icon"></i> Hospitals</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-md-10">
+                <div class="top-navbar">
+                    <h4 class="mb-0 fw-bold text-dark">Platform Overview</h4>
+                    <a href="/" class="btn btn-outline-danger btn-sm"><i class="bi bi-box-arrow-right"></i> Log Out</a>
+                </div>
+                <div class="p-4">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <i class="bi bi-building stat-icon"></i>
+                                <div><h6 class="text-muted mb-1">Registered Hospitals</h6><h3 class="fw-bold mb-0">{{ hospitals|length }}</h3></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <h5 class="fw-bold mb-4">Register New Hospital Facility</h5>
+                        <form action="/add_hospital_submit" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label text-secondary small fw-semibold">Hospital Name</label>
+                                    <input type="text" class="form-control" name="hospital_name" required placeholder="e.g., Apollo General">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-secondary small fw-semibold">Assigned Email</label>
+                                    <input type="email" class="form-control" name="email" required placeholder="admin@hospital.com">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label text-secondary small fw-semibold">Assign Password</label>
+                                    <input type="text" class="form-control" name="password" required placeholder="Create temporary password">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-4 px-4 fw-semibold shadow-sm"><i class="bi bi-building-add me-2"></i>Create Hospital</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container mt-4">
+                        <h5 class="fw-bold mb-4">Network Directory</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Facility Name</th>
+                                        <th>Assigned Login Email</th>
+                                        <th>Password (Demo)</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for hospital in hospitals %}
+                                    <tr>
+                                        <td class="text-muted">#{{ hospital.id }}</td>
+                                        <td class="fw-semibold">{{ hospital.name }}</td>
+                                        <td>{{ hospital.email }}</td>
+                                        <td><span class="badge bg-danger">{{ hospital.password }}</span></td> 
+                                        <td><span class="badge bg-success">Active Network</span></td>
+                                    </tr>
+                                    {% else %}
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted py-4">No hospitals registered yet.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
